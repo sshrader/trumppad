@@ -1,17 +1,17 @@
-/* TrumpPad colors: deep blue ground and yellow actions (owner's choice), with the seared slice for the batch slots. */
+/* TrumpPad colors: red, white and blue: navy ground, red actions, white stars. */
 /* ITC Souvenir Bold if it is installed or a licensed file is in fonts/ (see fonts/README.md); otherwise the next font in --head. */
 @font-face{font-family:'TrumpPad Souvenir';font-weight:100 900;font-display:swap;src:local('ITC Souvenir Bold'),local('ITCSouvenir-Bold'),local('Souvenir Bold'),url('/fonts/souvenir-bold.woff2') format('woff2')}
 :root{
   font-variation-settings:'SOFT' 100;
   color-scheme:dark;
-  --page:#0d3482;--panel:#15429a;--raise:#1e51af;--field:#0a2863;--line:#4272ca;--line2:#2d5cb2;
-  --ink:#fff;--dim:#c6d6f7;--accent:#ffd21f;--accent2:#ffe263;--onaccent:#0a2760;--meat:#a4503f;--crust:#6f2c1f;--glaze:#ffd21f;--link:#ffe27a;--good:#aaee90;--bad:#ffb4a2;--warn:#ffd21f;
+  --page:#0a1f4d;--panel:#102a63;--raise:#1a3a80;--field:#071638;--line:#3b5ba5;--line2:#274684;
+  --ink:#fff;--dim:#c6d6f7;--accent:#d7263d;--accent2:#ef4b5f;--onaccent:#fff;--meat:#b3202e;--crust:#7d1420;--glaze:#fff;--link:#ffd0d6;--good:#aaee90;--bad:#ffb4a2;--warn:#ffd24a;
   --sans:Inter,system-ui,-apple-system,'Segoe UI',sans-serif;--head:'TrumpPad Souvenir',Fraunces,Georgia,serif;--mono:'JetBrains Mono',ui-monospace,Menlo,monospace;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{margin:0;font:15px/1.55 var(--sans);color:var(--ink);background:var(--page);padding:0 16px 40px}
-body:before{content:'';display:block;height:8px;margin:0 -16px;background:var(--accent)}
+body:before{content:'';display:block;height:10px;margin:0 -16px;background:repeating-linear-gradient(90deg,#d7263d 0 40px,#fff 40px 80px)}
 [hidden]{display:none!important}
 a{color:var(--link);text-underline-offset:3px}a:hover{color:var(--ink)}
 :focus-visible{outline:2px solid var(--glaze);outline-offset:2px}

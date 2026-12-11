@@ -1,5 +1,5 @@
 'use strict';
-// TrumpPad's icon (apple-touch-icon and favicon.ico): three rising bars on a yellow tile, drawn pixel by pixel.
+// TrumpPad's icon (apple-touch-icon and favicon.ico): a white star over red and white stripes on navy, drawn pixel by pixel.
 const { encodePng } = require('./png');
 
 function render(size) {
