@@ -37,9 +37,9 @@
   var cards=null,search=0; // AI suggestion cards on screen
   function symbolOf(c){return q(c,'.tk').value.trim().toUpperCase().replace(/^\$/,'')}
   function buyOf(c){var v=q(c,'.buy').value.trim().replace(',','.')||'0';return /^\./.test(v)?'0'+v:v}
-  // Three slots at the top show the batch as it fills. An empty slot adds a coin.
+  // The rail at the top is hidden: one coin per launch.
   function drawRail(){
-    var r=$('rail');r.textContent='';
+    var r=$('rail');r.textContent='';r.hidden=true;return;
     for(var i=0;i<maxBatch();i++){(function(c,i){
       var b=el('button','slot'+(c?' full':''));b.type='button';b.disabled=!c&&(running||i>coins.length);
       var pic=el('span','pic2',c&&c.logo?'':c?String(i+1):'+');if(c&&c.logo)pic.style.backgroundImage='url('+c.logo+')';b.appendChild(pic);
@@ -51,11 +51,11 @@
   }
   function redraw(){
     drawRail();drawVenue();
-    coins.forEach(function(c,i){q(c,'.title').textContent='Coin '+(i+1)+(symbolOf(c)?': $'+symbolOf(c):'');q(c,'.remove').hidden=coins.length<2;q(c,'.buyhint').textContent='0 to '+((st&&st.maxBuy)||5)+' SOL'});
+    coins.forEach(function(c,i){q(c,'.title').textContent='Your coin'+(symbolOf(c)?': $'+symbolOf(c):'');q(c,'.remove').hidden=coins.length<2;q(c,'.buyhint').textContent='0 to '+((st&&st.maxBuy)||5)+' SOL'});
     $('add').disabled=running||coins.length>=maxBatch();$('addnote').textContent=coins.length+' of '+maxBatch();
     var total=coins.reduce(function(s,c){return s+(+buyOf(c)||0)},0);
-    $('summary').textContent=coins.length+' coin'+(coins.length>1?'s':'')+' · first buys '+(+total.toFixed(3))+' SOL';
-    $('go').textContent='Launch '+coins.length+' coin'+(coins.length>1?'s':'');
+    $('summary').textContent='First buy '+(+total.toFixed(3))+' SOL';
+    $('go').textContent='Launch coin';
     if(cards)markCards();
   }
   function squareTo(im,px){var c=document.createElement('canvas');c.width=c.height=px;var x=c.getContext('2d'),s=Math.min(im.width,im.height);x.drawImage(im,(im.width-s)/2,(im.height-s)/2,s,s,0,0,px,px);return c.toDataURL('image/png')}
@@ -104,8 +104,8 @@
     $('review').hidden=true;redraw();
   }
   $('aiall').addEventListener('change',function(){
-    if(this.checked&&!$('ainame').value.trim()){aiSay('Type a coin name and it goes on all '+maxBatch()+' coins.');return}
-    applyName(true);aiSay(this.checked?'The name is on all '+coins.length+' coins.':'',this.checked?'ok':'');
+    if(this.checked&&!$('ainame').value.trim()){aiSay('Type a coin name first.');return}
+    applyName(true);aiSay(this.checked?'The name is set.':'',this.checked?'ok':'');
   });
   $('ainame').addEventListener('input',function(){applyName(false)});
   $('ainame').addEventListener('change',function(){applyName(true)});
@@ -125,7 +125,7 @@
     q(c,'.nm').value=sharedName()||idea.name;q(c,'.tk').value=idea.symbol;
     if(!q(c,'.ds').value.trim()||q(c,'.ds').value===c.aiText){q(c,'.ds').value=c.aiText=idea.description}
     setLogo(c,idea.image||null);redraw();
-    aiSay('$'+idea.symbol+' is in slot '+(n+1)+'.'+(idea.image?'':' Its logo will appear when it is ready.'),'ok');
+    aiSay('$'+idea.symbol+' is set as your coin.'+(idea.image?'':' Its logo will appear when it is ready.'),'ok');
     if(!idea.image)idea.draw();
   }
   function markCards(){
@@ -135,8 +135,8 @@
     var card=el('div','aicard'),pic=el('div','aipic','No logo yet');card.appendChild(pic);
     card.appendChild(el('b',null,idea.name));card.appendChild(el('span','tick','$'+idea.symbol));card.appendChild(el('p','note',idea.description));
     var mk=el('button','btn','Make logo');mk.type='button';var top=el('div','row');top.appendChild(mk);card.appendChild(top);
-    var row=el('div','row slotrow'),slots=[];row.appendChild(el('span','note','Use in'));
-    for(var i=0;i<maxBatch();i++){(function(i){var b=el('button','btn','Slot '+(i+1));b.type='button';b.addEventListener('click',function(){useIdea(idea,i)});slots.push(b);row.appendChild(b)})(i)}
+    var row=el('div','row slotrow'),slots=[];row.appendChild(el('span','note',''));
+    for(var i=0;i<maxBatch();i++){(function(i){var b=el('button','btn','Use this coin');b.type='button';b.addEventListener('click',function(){useIdea(idea,i)});slots.push(b);row.appendChild(b)})(i)}
     card.appendChild(row);
     var busy=null;
     // One drawing at a time per card; resolves to false if no logo could be made.
@@ -235,7 +235,7 @@
     if(!st)return 'The launchpad is still loading. Try again in a moment.';
     var seen={};
     for(var i=0;i<coins.length;i++){
-      var c=coins[i],n='Coin '+(i+1)+': ',s=symbolOf(c),b=buyOf(c);
+      var c=coins[i],n='Coin: ',s=symbolOf(c),b=buyOf(c);
       if(!q(c,'.nm').value.trim())return n+'add a name.';
       if(!/^[A-Za-z0-9._-]{1,10}$/.test(s))return n+'the ticker needs 1 to 10 letters or digits.';
       if(seen[s])return n+'each coin needs its own ticker.';seen[s]=1;

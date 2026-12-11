@@ -2,7 +2,7 @@
   "name": "trumppad",
   "version": "0.1.0",
   "private": true,
-  "description": "TrumpPad: launch 1 to 3 coins at once on Raydium LaunchLab or pump.fun, from your own wallet.",
+  "description": "TrumpPad: launch a coin on Raydium LaunchLab or pump.fun, from your own wallet.",
   "scripts": {
     "build": "node build.mjs",
     "start": "node server.js",
