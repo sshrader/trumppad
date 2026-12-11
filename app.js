@@ -52,7 +52,6 @@
   function redraw(){
     drawRail();drawVenue();
     coins.forEach(function(c,i){q(c,'.title').textContent='Your coin'+(symbolOf(c)?': $'+symbolOf(c):'');q(c,'.remove').hidden=coins.length<2;q(c,'.buyhint').textContent='0 to '+((st&&st.maxBuy)||5)+' SOL'});
-    $('add').disabled=running||coins.length>=maxBatch();$('addnote').textContent=coins.length+' of '+maxBatch();
     var total=coins.reduce(function(s,c){return s+(+buyOf(c)||0)},0);
     $('summary').textContent='First buy '+(+total.toFixed(3))+' SOL';
     $('go').textContent='Launch coin';
@@ -89,7 +88,6 @@
     q(c,'.remove').addEventListener('click',function(){if(running)return;coins.splice(coins.indexOf(c),1);box.remove();$('review').hidden=true;redraw()});
     redraw();
   }
-  $('add').addEventListener('click',function(){$('review').hidden=true;addCoin()});
   addCoin();
 
   /* ---------- AI ideas: suggestions that can be put into the slots ---------- */
